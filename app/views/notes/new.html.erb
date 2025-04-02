@@ -1,0 +1,19 @@
+<h1>New Note</h1>
+
+<% if @note.present? %>
+    <ul>
+        <% @note.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+        <% end %>
+    </ul>
+<% end %>
+
+<%= form_with do |form| %>
+    <%= form.label :title, 'Title' %>
+    <%= form.text_field :title %>
+    <div style="display: block; margin-top: 1rem; margin-bottom: 1rem">
+        <%= form.label :body, 'Body' %>
+        <%= form.text_area :body, size: '70x5' %>
+    </div>
+    <%= form.submit %>
+<% end %>
